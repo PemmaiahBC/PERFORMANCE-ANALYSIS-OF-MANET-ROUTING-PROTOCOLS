@@ -1,0 +1,711 @@
+{
+  "dataset": {
+    "n_rows": 5000,
+    "n_cols": 22,
+    "n_train": 4000,
+    "n_test": 1000,
+    "n_features_final": 28,
+    "n_dups": 0,
+    "n_nulls": 0,
+    "n_classes": 5,
+    "class_names": [
+      "benign",
+      "congestion",
+      "interference",
+      "malicious",
+      "mobility"
+    ],
+    "class_counts": {
+      "benign": 2485,
+      "mobility": 750,
+      "congestion": 747,
+      "malicious": 512,
+      "interference": 506
+    },
+    "protocol_stats": {
+      "AODV": {
+        "count": 1507,
+        "prr_mean": 0.916,
+        "delay_mean": 32.1,
+        "jitter_mean": 9.47,
+        "etx_mean": 1.1023,
+        "collisions_mean": 1.476,
+        "queue_drops_mean": 0.188,
+        "benign_pct": 50.23
+      },
+      "DSR": {
+        "count": 997,
+        "prr_mean": 0.9143,
+        "delay_mean": 31.46,
+        "jitter_mean": 9.44,
+        "etx_mean": 1.1002,
+        "collisions_mean": 1.455,
+        "queue_drops_mean": 0.197,
+        "benign_pct": 49.35
+      },
+      "OLSR": {
+        "count": 2496,
+        "prr_mean": 0.9132,
+        "delay_mean": 31.84,
+        "jitter_mean": 9.33,
+        "etx_mean": 1.1147,
+        "collisions_mean": 1.486,
+        "queue_drops_mean": 0.171,
+        "benign_pct": 49.52
+      }
+    },
+    "feature_stats": {
+      "node_count": {
+        "min": 20.0,
+        "mean": 58.53,
+        "std": 39.024,
+        "max": 150.0
+      },
+      "packet_size_bytes": {
+        "min": 40.0,
+        "mean": 773.277,
+        "std": 423.148,
+        "max": 1500.0
+      },
+      "pps": {
+        "min": 1.0,
+        "mean": 135.84,
+        "std": 78.506,
+        "max": 635.021
+      },
+      "snr_db": {
+        "min": -3.28,
+        "mean": 29.561,
+        "std": 7.66,
+        "max": 55.58
+      },
+      "speed_mps": {
+        "min": 0.0,
+        "mean": 1.564,
+        "std": 1.148,
+        "max": 5.54
+      },
+      "channel_busy_ratio": {
+        "min": 0.006,
+        "mean": 0.454,
+        "std": 0.266,
+        "max": 1.0
+      },
+      "queue_len_norm": {
+        "min": 0.001,
+        "mean": 0.372,
+        "std": 0.272,
+        "max": 1.0
+      },
+      "link_changes_per_s": {
+        "min": 0.0,
+        "mean": 0.116,
+        "std": 0.186,
+        "max": 1.108
+      },
+      "collisions": {
+        "min": 0.0,
+        "mean": 1.477,
+        "std": 1.474,
+        "max": 9.0
+      },
+      "PRR": {
+        "min": 0.077,
+        "mean": 0.914,
+        "std": 0.072,
+        "max": 0.99
+      },
+      "ETX": {
+        "min": 1.01,
+        "mean": 1.108,
+        "std": 0.286,
+        "max": 12.988
+      },
+      "delay_ms": {
+        "min": 1.0,
+        "mean": 31.841,
+        "std": 18.672,
+        "max": 85.77
+      },
+      "jitter_ms": {
+        "min": 0.51,
+        "mean": 9.39,
+        "std": 4.387,
+        "max": 25.9
+      }
+    }
+  },
+  "k_selected": 15,
+  "models": {
+    "Logistic Regression": {
+      "accuracy": 0.862,
+      "correct": 862,
+      "total": 1000,
+      "precision": 0.7228492561922859,
+      "recall": 0.7609941629977887,
+      "f1": 0.7402220604426166,
+      "roc_auc": 0.9206881652009052,
+      "cv_mean": 0.85975,
+      "cv_std": 0.00398434436262732,
+      "per_class": {
+        "benign": {
+          "precision": 0.8037,
+          "recall": 0.9638,
+          "f1": 0.8765,
+          "support": 497
+        },
+        "congestion": {
+          "precision": 0.9934,
+          "recall": 1.0,
+          "f1": 0.9967,
+          "support": 150
+        },
+        "interference": {
+          "precision": 0.8241,
+          "recall": 0.8812,
+          "f1": 0.8517,
+          "support": 101
+        },
+        "malicious": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 102
+        },
+        "mobility": {
+          "precision": 0.9931,
+          "recall": 0.96,
+          "f1": 0.9763,
+          "support": 150
+        }
+      },
+      "cm": [
+        [
+          479,
+          1,
+          16,
+          0,
+          1
+        ],
+        [
+          0,
+          150,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          89,
+          0,
+          0
+        ],
+        [
+          100,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          1,
+          0,
+          144
+        ]
+      ]
+    },
+    "Decision Tree": {
+      "accuracy": 0.847,
+      "correct": 847,
+      "total": 1000,
+      "precision": 0.7739328587381351,
+      "recall": 0.7416899142867298,
+      "f1": 0.7392452600306101,
+      "roc_auc": 0.9000529211545111,
+      "cv_mean": 0.8405000000000001,
+      "cv_std": 0.004847679857416333,
+      "per_class": {
+        "benign": {
+          "precision": 0.794,
+          "recall": 0.9537,
+          "f1": 0.8665,
+          "support": 497
+        },
+        "congestion": {
+          "precision": 1.0,
+          "recall": 0.9867,
+          "f1": 0.9933,
+          "support": 150
+        },
+        "interference": {
+          "precision": 0.8229,
+          "recall": 0.7822,
+          "f1": 0.802,
+          "support": 101
+        },
+        "malicious": {
+          "precision": 0.2667,
+          "recall": 0.0392,
+          "f1": 0.0684,
+          "support": 102
+        },
+        "mobility": {
+          "precision": 0.9861,
+          "recall": 0.9467,
+          "f1": 0.966,
+          "support": 150
+        }
+      },
+      "cm": [
+        [
+          474,
+          0,
+          13,
+          9,
+          1
+        ],
+        [
+          0,
+          148,
+          1,
+          0,
+          1
+        ],
+        [
+          21,
+          0,
+          79,
+          1,
+          0
+        ],
+        [
+          97,
+          0,
+          1,
+          4,
+          0
+        ],
+        [
+          5,
+          0,
+          2,
+          1,
+          142
+        ]
+      ]
+    },
+    "KNN (k=15)": {
+      "accuracy": 0.828,
+      "correct": 828,
+      "total": 1000,
+      "precision": 0.7945901709953913,
+      "recall": 0.6873678537933092,
+      "f1": 0.7007146714180388,
+      "roc_auc": 0.9035603922387034,
+      "cv_mean": 0.82325,
+      "cv_std": 0.0069191762515490125,
+      "per_class": {
+        "benign": {
+          "precision": 0.7523,
+          "recall": 0.9899,
+          "f1": 0.8549,
+          "support": 497
+        },
+        "congestion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 150
+        },
+        "interference": {
+          "precision": 0.8873,
+          "recall": 0.6238,
+          "f1": 0.7326,
+          "support": 101
+        },
+        "malicious": {
+          "precision": 0.3333,
+          "recall": 0.0098,
+          "f1": 0.019,
+          "support": 102
+        },
+        "mobility": {
+          "precision": 1.0,
+          "recall": 0.8133,
+          "f1": 0.8971,
+          "support": 150
+        }
+      },
+      "cm": [
+        [
+          492,
+          0,
+          3,
+          2,
+          0
+        ],
+        [
+          0,
+          150,
+          0,
+          0,
+          0
+        ],
+        [
+          38,
+          0,
+          63,
+          0,
+          0
+        ],
+        [
+          99,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          25,
+          0,
+          3,
+          0,
+          122
+        ]
+      ]
+    },
+    "Weighted KNN (k=15)": {
+      "accuracy": 0.832,
+      "correct": 832,
+      "total": 1000,
+      "precision": 0.7966430405752439,
+      "recall": 0.696219564718929,
+      "f1": 0.7076807398535147,
+      "roc_auc": 0.9034784158203664,
+      "cv_mean": 0.827,
+      "cv_std": 0.007097534783289194,
+      "per_class": {
+        "benign": {
+          "precision": 0.7565,
+          "recall": 0.9879,
+          "f1": 0.8569,
+          "support": 497
+        },
+        "congestion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 150
+        },
+        "interference": {
+          "precision": 0.8933,
+          "recall": 0.6634,
+          "f1": 0.7614,
+          "support": 101
+        },
+        "malicious": {
+          "precision": 0.3333,
+          "recall": 0.0098,
+          "f1": 0.019,
+          "support": 102
+        },
+        "mobility": {
+          "precision": 1.0,
+          "recall": 0.82,
+          "f1": 0.9011,
+          "support": 150
+        }
+      },
+      "cm": [
+        [
+          491,
+          0,
+          4,
+          2,
+          0
+        ],
+        [
+          0,
+          150,
+          0,
+          0,
+          0
+        ],
+        [
+          34,
+          0,
+          67,
+          0,
+          0
+        ],
+        [
+          99,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          25,
+          0,
+          2,
+          0,
+          123
+        ]
+      ]
+    },
+    "Gaussian Naive Bayes": {
+      "accuracy": 0.84,
+      "correct": 840,
+      "total": 1000,
+      "precision": 0.7461186240364803,
+      "recall": 0.7413417863031422,
+      "f1": 0.7228579443297721,
+      "roc_auc": 0.913033736077973,
+      "cv_mean": 0.8344999999999999,
+      "cv_std": 0.008007808689023458,
+      "per_class": {
+        "benign": {
+          "precision": 0.7983,
+          "recall": 0.9316,
+          "f1": 0.8598,
+          "support": 497
+        },
+        "congestion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 150
+        },
+        "interference": {
+          "precision": 0.7524,
+          "recall": 0.7822,
+          "f1": 0.767,
+          "support": 101
+        },
+        "malicious": {
+          "precision": 0.25,
+          "recall": 0.0196,
+          "f1": 0.0364,
+          "support": 102
+        },
+        "mobility": {
+          "precision": 0.9299,
+          "recall": 0.9733,
+          "f1": 0.9511,
+          "support": 150
+        }
+      },
+      "cm": [
+        [
+          463,
+          0,
+          22,
+          6,
+          6
+        ],
+        [
+          0,
+          150,
+          0,
+          0,
+          0
+        ],
+        [
+          17,
+          0,
+          79,
+          0,
+          5
+        ],
+        [
+          97,
+          0,
+          3,
+          2,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          0,
+          146
+        ]
+      ]
+    },
+    "ANN (MLP)": {
+      "accuracy": 0.862,
+      "correct": 862,
+      "total": 1000,
+      "precision": 0.7293710662456975,
+      "recall": 0.7543989747063238,
+      "f1": 0.7400541326146938,
+      "roc_auc": 0.9214146521255231,
+      "cv_mean": 0.857,
+      "cv_std": 0.001274754878398217,
+      "per_class": {
+        "benign": {
+          "precision": 0.7987,
+          "recall": 0.9738,
+          "f1": 0.8776,
+          "support": 497
+        },
+        "congestion": {
+          "precision": 0.9934,
+          "recall": 1.0,
+          "f1": 0.9967,
+          "support": 150
+        },
+        "interference": {
+          "precision": 0.8687,
+          "recall": 0.8515,
+          "f1": 0.86,
+          "support": 101
+        },
+        "malicious": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 102
+        },
+        "mobility": {
+          "precision": 0.9861,
+          "recall": 0.9467,
+          "f1": 0.966,
+          "support": 150
+        }
+      },
+      "cm": [
+        [
+          484,
+          1,
+          10,
+          0,
+          2
+        ],
+        [
+          0,
+          150,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          0,
+          86,
+          0,
+          0
+        ],
+        [
+          101,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          2,
+          0,
+          142
+        ]
+      ]
+    }
+  },
+  "dt_feature_importances": {
+    "queue_len_norm": 0.37095293487970377,
+    "link_changes_per_s": 0.3527623252128576,
+    "ETX": 0.17894215415882508,
+    "channel_busy_ratio": 0.026521285535880734,
+    "collisions": 0.021684657605624703,
+    "mac_retries": 0.009659445433567879,
+    "speed_mps": 0.00558219206938962,
+    "rssi_dbm": 0.005402281413186148,
+    "ttl_hops": 0.004244572523701022,
+    "jitter_ms": 0.004119249144197104,
+    "packet_size_bytes": 0.0033678656729027897,
+    "MAC_Overhead_Ratio": 0.003183455717873557,
+    "PRR": 0.0029351353682966676,
+    "snr_db": 0.0026717792466034863,
+    "mac_tx_attempts": 0.0024497038475751786,
+    "neighbor_count": 0.002188209129346323,
+    "pps": 0.001929054653627907,
+    "Throughput_Est_kbps": 0.0013008482790322707,
+    "delay_ms": 0.00010285010780822308,
+    "node_count": 0.0,
+    "queue_drops": 0.0,
+    "Congestion_Delay_Index": 0.0,
+    "routing_AODV": 0.0,
+    "routing_DSR": 0.0,
+    "routing_OLSR": 0.0,
+    "mob_GaussMarkov": 0.0,
+    "mob_RandomWaypoint": 0.0,
+    "mob_Static": 0.0
+  },
+  "lr_mean_abs_coef": {
+    "link_changes_per_s": 1.755855576490752,
+    "channel_busy_ratio": 1.1035638833760066,
+    "mac_retries": 0.9414517518433065,
+    "collisions": 0.9295803449123532,
+    "Congestion_Delay_Index": 0.8338414158065405,
+    "queue_len_norm": 0.6716097458105766,
+    "rssi_dbm": 0.5034811271677082,
+    "speed_mps": 0.49004091844254516,
+    "delay_ms": 0.36409148657171414,
+    "Throughput_Est_kbps": 0.3543781961968822,
+    "mac_tx_attempts": 0.3190673555502673,
+    "node_count": 0.24796285259962464,
+    "pps": 0.23658171462326152,
+    "MAC_Overhead_Ratio": 0.22612913677362387,
+    "queue_drops": 0.20297569057049863,
+    "packet_size_bytes": 0.19221744313550343,
+    "ETX": 0.19025486365747762,
+    "mob_Static": 0.19001973004295386,
+    "PRR": 0.16183050277002065,
+    "jitter_ms": 0.12605380735478147,
+    "mob_RandomWaypoint": 0.12198404540342112,
+    "ttl_hops": 0.0977232590992457,
+    "neighbor_count": 0.09710920827812565,
+    "snr_db": 0.0869871750130026,
+    "routing_DSR": 0.07578837705499902,
+    "routing_AODV": 0.05462975984285985,
+    "routing_OLSR": 0.04514690990051472,
+    "mob_GaussMarkov": 0.03929720579520215
+  },
+  "ann_epochs": 40,
+  "ann_final_loss": 0.2991,
+  "best_model": "Logistic Regression",
+  "sample_prediction": {
+    "input": {
+      "routing": "AODV",
+      "mobility_model": "RandomWaypoint",
+      "node_count": 60,
+      "ttl_hops": 14,
+      "packet_size_bytes": 512,
+      "pps": 210.0,
+      "rssi_dbm": -58.0,
+      "snr_db": 36.0,
+      "neighbor_count": 85,
+      "speed_mps": 2.8,
+      "channel_busy_ratio": 0.88,
+      "queue_len_norm": 0.86,
+      "link_changes_per_s": 0.12,
+      "collisions": 4,
+      "mac_retries": 3,
+      "mac_tx_attempts": 52,
+      "PRR": 0.82,
+      "ETX": 1.22,
+      "delay_ms": 68.5,
+      "jitter_ms": 12.4,
+      "queue_drops": 2
+    },
+    "predicted_regime": "congestion",
+    "confidence_pct": 99.98
+  }
+}
